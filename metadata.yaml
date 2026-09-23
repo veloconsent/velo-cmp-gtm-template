@@ -1,5 +1,0 @@
-homepage: "https://veloconsent.com"
-documentation: "https://veloconsent.com/google-tag-manager"
-versions:
-  - sha: "f5704c00fa55e6b2d1fe0a1998da134d4f2a0b29"
-    changeNotes: "Initial release of Velo CMP: a single tag that sets region-scoped Google Consent Mode v2 defaults (EEA, UK and Switzerland opt in) and loads the Velo CMP SDK with site, theme and API configuration as query params. No page-side Custom HTML snippet required."
