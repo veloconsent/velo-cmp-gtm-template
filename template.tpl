@@ -100,6 +100,78 @@ ___TEMPLATE_PARAMETERS___
     "help": "Off (default): consent starts denied only where the law requires opt-in (EEA, UK, Switzerland, Brazil, Peru, Colombia, Argentina) and the rest of the world follows Velo's opt-out model. On: every Consent Mode signal except security_storage starts denied for every visitor, wherever they are, and the banner asks everyone before anything is granted."
   },
   {
+    "type": "SIMPLE_TABLE",
+    "name": "regionalDefaults",
+    "displayName": "Default consent by region",
+    "simpleTableColumns": [
+      {
+        "defaultValue": "",
+        "displayName": "Region (ISO codes, comma-separated)",
+        "name": "region",
+        "type": "TEXT",
+        "valueValidators": [{ "type": "NON_EMPTY" }]
+      },
+      {
+        "defaultValue": "denied",
+        "displayName": "ad_storage",
+        "name": "ad_storage",
+        "type": "SELECT",
+        "selectItems": [
+          { "value": "denied", "displayValue": "denied" },
+          { "value": "granted", "displayValue": "granted" }
+        ]
+      },
+      {
+        "defaultValue": "denied",
+        "displayName": "analytics_storage",
+        "name": "analytics_storage",
+        "type": "SELECT",
+        "selectItems": [
+          { "value": "denied", "displayValue": "denied" },
+          { "value": "granted", "displayValue": "granted" }
+        ]
+      },
+      {
+        "defaultValue": "denied",
+        "displayName": "ad_user_data",
+        "name": "ad_user_data",
+        "type": "SELECT",
+        "selectItems": [
+          { "value": "denied", "displayValue": "denied" },
+          { "value": "granted", "displayValue": "granted" }
+        ]
+      },
+      {
+        "defaultValue": "denied",
+        "displayName": "ad_personalization",
+        "name": "ad_personalization",
+        "type": "SELECT",
+        "selectItems": [
+          { "value": "denied", "displayValue": "denied" },
+          { "value": "granted", "displayValue": "granted" }
+        ]
+      }
+    ],
+    "newRowButtonText": "Add region",
+    "help": "Optional. Sets the Consent Mode default for the regions you list, on top of the built-in ones. Use ISO 3166-1 country codes (US, CA) or ISO 3166-2 region codes (US-CA). A region listed here can be made stricter but never looser: a row cannot grant anything in a region where the law requires opt-in (EEA, UK, Switzerland, Brazil, Peru, Colombia, Argentina). Set the same regions under Regional defaults in the Velo console so the banner behaves to match."
+  },
+  {
+    "type": "CHECKBOX",
+    "name": "basicMode",
+    "checkboxText": "Basic consent mode (send no Consent Mode commands)",
+    "simpleValueType": true,
+    "defaultValue": false,
+    "help": "Off (default, advanced consent mode): Velo sets the Consent Mode default and updates it on every choice, and Google tags may load before consent and send cookieless pings. On (basic consent mode): Velo sends no Consent Mode default or update commands, and you must block your Google tags until consent yourself, e.g. fire them on the velo_consent_update event with a condition on the velo_categories data layer variable. See https://veloconsent.com/help/basic-consent-mode"
+  },
+  {
+    "type": "CHECKBOX",
+    "name": "debugMode",
+    "checkboxText": "Debug mode",
+    "simpleValueType": true,
+    "defaultValue": false,
+    "help": "Shows a Velo debug panel on the page and messages in the browser console: whether the Consent Mode default was set before any Google tag, and each consent update. Turn it off before publishing for visitors, or instead add velo_debug=1 to a page address to debug without changing the container. See https://veloconsent.com/help/consent-mode-debug"
+  },
+  {
     "type": "GROUP",
     "name": "advancedGroup",
     "displayName": "Advanced",
@@ -190,24 +262,31 @@ const OPT_IN_REGIONS = [
 // treats signals with no default; the SDK then sets the explicit granted
 // default — including Global Privacy Control handling this sandbox cannot do —
 // as soon as it boots.
-setDefaultConsentState({
-  ad_storage: 'denied',
-  ad_user_data: 'denied',
-  ad_personalization: 'denied',
-  analytics_storage: 'denied',
-  functionality_storage: 'denied',
-  personalization_storage: 'denied',
-  security_storage: 'granted',
-  region: OPT_IN_REGIONS,
-  wait_for_update: 500
-});
+// Basic consent mode (the "Basic consent mode" box) sends no Consent Mode commands at
+// all: the site blocks its Google tags until consent instead. Everything in 1), 1b)
+// and 1d) below is skipped then; the developer ID (1c) is still set.
+const advanced = !data.basicMode;
+
+if (advanced) {
+  setDefaultConsentState({
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    functionality_storage: 'denied',
+    personalization_storage: 'denied',
+    security_storage: 'granted',
+    region: OPT_IN_REGIONS,
+    wait_for_update: 500
+  });
+}
 
 // 1b) "Require opt-in in every region": the same denied state with no region,
 // so it applies to every visitor (the region-scoped command above still wins
 // where it applies, with the same values). The SDK is told too (default=denied)
 // so its own synchronous default matches and the banner runs in opt-in mode
 // whatever the regional policy for the visitor's country says.
-if (data.optInEverywhere) {
+if (advanced && data.optInEverywhere) {
   setDefaultConsentState({
     ad_storage: 'denied',
     ad_user_data: 'denied',
@@ -217,6 +296,38 @@ if (data.optInEverywhere) {
     personalization_storage: 'denied',
     security_storage: 'granted',
     wait_for_update: 500
+  });
+}
+
+// 1d) "Default consent by region": the customer's own region-scoped defaults. Google
+// applies the most specific region that matches, so these refine the commands above.
+// They may only make a region stricter: a row that grants anything is never applied to
+// a legally opt-in country (or a subdivision of one), nor anywhere when "Require opt-in
+// in every region" is on. Codes are ISO 3166-1 (US) or ISO 3166-2 (US-CA); anything
+// else is dropped. (No regex in the GTM sandbox, hence the hand check.)
+function isOptInCountry(code) { return OPT_IN_REGIONS.indexOf(code.substring(0, 2)) !== -1; }
+function validCode(code) { return code.length === 2 || (code.length >= 4 && code.length <= 6 && code.charAt(2) === '-'); }
+const SIGNALS = ['ad_storage', 'analytics_storage', 'ad_user_data', 'ad_personalization'];
+if (advanced && data.regionalDefaults) {
+  data.regionalDefaults.forEach(function(row) {
+    const state = {};
+    let grants = false;
+    SIGNALS.forEach(function(k) {
+      state[k] = row[k] === 'granted' ? 'granted' : 'denied';
+      if (state[k] === 'granted') grants = true;
+    });
+    if (grants && data.optInEverywhere) return;
+    const regions = [];
+    (row.region || '').split(',').forEach(function(raw) {
+      const code = raw.trim().toUpperCase();
+      if (!validCode(code)) return;
+      if (grants && isOptInCountry(code)) return;
+      regions.push(code);
+    });
+    if (regions.length === 0) return;
+    state.region = regions;
+    state.wait_for_update = 500;
+    setDefaultConsentState(state);
   });
 }
 
@@ -252,6 +363,12 @@ if (data.locale === 'page') {
 }
 if (data.optInEverywhere) {
   params.push('default=denied');
+}
+if (data.basicMode) {
+  params.push('consent_mode=basic');
+}
+if (data.debugMode) {
+  params.push('debug=true');
 }
 // Always send an API endpoint. Without one the SDK shows the banner and sets
 // Consent Mode but records nothing and ignores the dashboard's banner settings,
@@ -585,6 +702,55 @@ ___WEB_PERMISSIONS___
 ___TESTS___
 
 scenarios:
+- name: Default consent by region adds region-scoped defaults and never loosens an opt-in country
+  code: |-
+    const mockData = {
+        siteId: 'default', theme: 'light', apiEndpoint: '', heading: '', message: '', policyUrl: '',
+        adsDataRedaction: false, urlPassthrough: false,
+        regionalDefaults: [
+            { region: 'us-ca, US-CO', ad_storage: 'denied', analytics_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' },
+            { region: 'CA, DE, ES-CT, nonsense', ad_storage: 'granted', analytics_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' },
+            { region: 'FR', ad_storage: 'granted', analytics_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' }
+        ]
+    };
+    let defaults = [];
+    mock('setDefaultConsentState', function(state) { defaults.push(state); });
+    mock('injectScript', function(url, onSuccess) { onSuccess(); });
+    runCode(mockData);
+    assertApi('gtmOnSuccess').wasCalled();
+    assertThat(defaults.length).isEqualTo(3);
+    assertThat(defaults[1].region).isEqualTo(['US-CA', 'US-CO']);
+    assertThat(defaults[1].ad_storage).isEqualTo('denied');
+    assertThat(defaults[1].wait_for_update).isEqualTo(500);
+    assertThat(defaults[2].region).isEqualTo(['CA']);
+    assertThat(defaults[2].analytics_storage).isEqualTo('granted');
+- name: Basic consent mode sends no Consent Mode defaults and tells the SDK
+  code: |-
+    const mockData = {
+        siteId: 'acme', theme: 'light', apiEndpoint: '', heading: '', message: '', policyUrl: '',
+        adsDataRedaction: false, urlPassthrough: false, optInEverywhere: true, basicMode: true,
+        regionalDefaults: [{ region: 'US', ad_storage: 'denied', analytics_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' }]
+    };
+    mock('setDefaultConsentState', function() { fail('basic consent mode must not set Consent Mode defaults'); });
+    let devId = false;
+    mock('gtagSet', function(key) { if (key === 'developer_id.dOTM5Yz') devId = true; });
+    let injectedUrl = null;
+    mock('injectScript', function(url, onSuccess) { injectedUrl = url; onSuccess(); });
+    runCode(mockData);
+    assertApi('gtmOnSuccess').wasCalled();
+    assertThat(devId).isTrue();
+    assertThat(injectedUrl).isEqualTo('https://veloconsent.com/v1/velo.js?site=acme&default=denied&consent_mode=basic&api=https%3A%2F%2Fapp.veloconsent.com');
+- name: Debug mode travels as a debug parameter
+  code: |-
+    const mockData = {
+        siteId: 'default', theme: 'light', apiEndpoint: '', heading: '', message: '', policyUrl: '',
+        adsDataRedaction: false, urlPassthrough: false, debugMode: true
+    };
+    mock('setDefaultConsentState', function() {});
+    let injectedUrl = null;
+    mock('injectScript', function(url, onSuccess) { injectedUrl = url; onSuccess(); });
+    runCode(mockData);
+    assertThat(injectedUrl).isEqualTo('https://veloconsent.com/v1/velo.js?debug=true&api=https%3A%2F%2Fapp.veloconsent.com');
 - name: Default fields load the SDK with the default API endpoint and scope the denied default to 36 regions
   code: |-
     const mockData = {
