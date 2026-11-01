@@ -1,0 +1,7 @@
+homepage: "https://veloconsent.com"
+documentation: "https://veloconsent.com/google-tag-manager"
+versions:
+  - sha: "8a836cbc9ede12e2c9b11eb9b58de1d86953fdaa"
+    changeNotes: "Brings the template up to date with the Velo SDK. Adds a Require opt-in in every region checkbox (every Consent Mode signal except security_storage starts denied for every visitor), extends the region-scoped denied default to 36 regions (EEA, UK, Switzerland, Brazil, Peru, Colombia, Argentina), sets Velo's Google CMP developer ID, and adds Banner language, Cookie policy URL and API endpoint (default https://app.veloconsent.com) fields. Adds a write_data_layer permission for the developer ID key."
+  - sha: "f5704c00fa55e6b2d1fe0a1998da134d4f2a0b29"
+    changeNotes: "Initial release of Velo CMP: a single tag that sets region-scoped Google Consent Mode v2 defaults (EEA, UK and Switzerland opt in) and loads the Velo CMP SDK with site, theme and API configuration as query params. No page-side Custom HTML snippet required."
