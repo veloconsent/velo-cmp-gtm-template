@@ -1,6 +1,8 @@
 homepage: "https://veloconsent.com"
 documentation: "https://veloconsent.com/google-tag-manager"
 versions:
+  - sha: "ae8bcf98bb4bbe1f4f6903b48ab3e0482cb59e3c"
+    changeNotes: "Adds Default consent by region (a table of region-scoped Consent Mode defaults that can make a region stricter but never grant in a legally opt-in one), a Basic consent mode option (no Consent Mode commands; block Google tags until consent instead) and a Debug mode option (shows Velo's debug panel). No permission changes."
   - sha: "8a836cbc9ede12e2c9b11eb9b58de1d86953fdaa"
     changeNotes: "Brings the template up to date with the Velo SDK. Adds a Require opt-in in every region checkbox (every Consent Mode signal except security_storage starts denied for every visitor), extends the region-scoped denied default to 36 regions (EEA, UK, Switzerland, Brazil, Peru, Colombia, Argentina), sets Velo's Google CMP developer ID, and adds Banner language, Cookie policy URL and API endpoint (default https://app.veloconsent.com) fields. Adds a write_data_layer permission for the developer ID key."
   - sha: "f5704c00fa55e6b2d1fe0a1998da134d4f2a0b29"
