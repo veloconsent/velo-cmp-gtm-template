@@ -22,7 +22,7 @@ ___INFO___
     "displayName": "Amplio Data",
     "thumbnail": "data:image/png;base64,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"
   },
-  "description": "Loads the Velo consent banner and sets region aware Google Consent Mode v2 defaults (EEA, UK and Switzerland opt in). Installs Velo with no page code: configure site, theme and API endpoint here.",
+  "description": "Loads the Velo consent banner and sets Google Consent Mode v2 defaults: opt in where the law requires it, or in every region. Installs Velo with no page code: configure site, theme and API here.",
   "containerContexts": [
     "WEB"
   ]
@@ -67,10 +67,37 @@ ___TEMPLATE_PARAMETERS___
   {
     "type": "TEXT",
     "name": "apiEndpoint",
-    "displayName": "Velo API endpoint (optional)",
+    "displayName": "Velo API endpoint",
     "simpleValueType": true,
-    "defaultValue": "",
-    "help": "Leave blank unless Velo has issued your account an API endpoint. When set, the banner records tamper-evident consent receipts and loads your remote banner configuration (copy, categories, experiments) from it. The banner and Consent Mode work fully without it."
+    "defaultValue": "https://app.veloconsent.com",
+    "help": "Where the banner records each visitor's choice (the consent log in your Velo dashboard) and loads the banner settings you saved there. Keep https://app.veloconsent.com unless Velo gave you a different endpoint. If this is left empty the tag still uses https://app.veloconsent.com."
+  },
+  {
+    "type": "SELECT",
+    "name": "locale",
+    "displayName": "Banner language",
+    "macrosInSelect": false,
+    "selectItems": [
+      {
+        "value": "auto",
+        "displayValue": "Visitor's browser language"
+      },
+      {
+        "value": "page",
+        "displayValue": "Page language (the page's html lang)"
+      }
+    ],
+    "simpleValueType": true,
+    "defaultValue": "auto",
+    "help": "Choose Page language on a multilingual site so the banner speaks the language of the page (/es in Spanish, /fr in French). It reads the lang attribute of the page's html tag and falls back to the browser language when the page names a language Velo does not serve."
+  },
+  {
+    "type": "CHECKBOX",
+    "name": "optInEverywhere",
+    "checkboxText": "Require opt-in in every region",
+    "simpleValueType": true,
+    "defaultValue": false,
+    "help": "Off (default): consent starts denied only where the law requires opt-in (EEA, UK, Switzerland, Brazil, Peru, Colombia, Argentina) and the rest of the world follows Velo's opt-out model. On: every Consent Mode signal except security_storage starts denied for every visitor, wherever they are, and the banner asks everyone before anything is granted."
   },
   {
     "type": "GROUP",
@@ -93,6 +120,22 @@ ___TEMPLATE_PARAMETERS___
         "simpleValueType": true,
         "defaultValue": "",
         "help": "Optional. Replaces the default first-layer message. Same precedence note as the heading override."
+      },
+      {
+        "type": "TEXT",
+        "name": "policyUrl",
+        "displayName": "Cookie policy URL",
+        "simpleValueType": true,
+        "defaultValue": "",
+        "valueHint": "/cookies",
+        "help": "Optional. Adds a \"Cookie policy\" link to the end of the first-layer message, pointing here. A path on this site (/cookies) or a full https:// URL — the SDK ignores anything else.",
+        "valueValidators": [
+          {
+            "type": "REGEX",
+            "args": ["^$|^(https?://|[/#?])[^\\s\"'<>]*$"],
+            "errorMessage": "Use a path starting with / (for example /cookies) or a full http(s):// URL."
+          }
+        ]
       },
       {
         "type": "CHECKBOX",
@@ -122,7 +165,9 @@ const setDefaultConsentState = require('setDefaultConsentState');
 const gtagSet = require('gtagSet');
 const encodeUriComponent = require('encodeUriComponent');
 
-// Opt-in jurisdictions (EU 27, then EEA non-EU + UK + Switzerland). This is a
+// Opt-in jurisdictions (EU 27, then EEA non-EU + UK + Switzerland, then Brazil
+// under the LGPD as of the SDK's 2026-08-05 Portuguese launch, then Peru,
+// Colombia and Argentina as of the SDK's 2026-09-06 change). This is a
 // deliberate, hand-kept copy of packages/banner-sdk/src/payload.js's
 // OPT_IN_REGIONS in the Velo repository — GTM's sandbox has no module loader,
 // so the two cannot share an import. If that list ever changes, this one must
@@ -131,7 +176,8 @@ const encodeUriComponent = require('encodeUriComponent');
 const OPT_IN_REGIONS = [
   'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE',
   'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE',
-  'IS', 'LI', 'NO', 'GB', 'CH'
+  'IS', 'LI', 'NO', 'GB', 'CH', 'BR',
+  'PE', 'CO', 'AR'
 ];
 
 // 1) The safety-critical part, done synchronously before anything loads over
@@ -156,6 +202,29 @@ setDefaultConsentState({
   wait_for_update: 500
 });
 
+// 1b) "Require opt-in in every region": the same denied state with no region,
+// so it applies to every visitor (the region-scoped command above still wins
+// where it applies, with the same values). The SDK is told too (default=denied)
+// so its own synchronous default matches and the banner runs in opt-in mode
+// whatever the regional policy for the visitor's country says.
+if (data.optInEverywhere) {
+  setDefaultConsentState({
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    functionality_storage: 'denied',
+    personalization_storage: 'denied',
+    security_storage: 'granted',
+    wait_for_update: 500
+  });
+}
+
+// 1c) Velo's Google CMP developer ID (AmplioData, Google CMP Partner Program), so
+// Google can attribute this container's Consent Mode setup to the CMP that set it.
+// velo.js sets the same ID on a direct install.
+gtagSet('developer_id.dOTM5Yz', true);
+
 // 2) Optional Google tag behaviour flags for denied-consent traffic.
 if (data.adsDataRedaction) {
   gtagSet('ads_data_redaction', true);
@@ -178,14 +247,30 @@ if (data.siteId && data.siteId !== 'default') {
 if (data.theme === 'dark') {
   params.push('theme=dark');
 }
-if (data.apiEndpoint) {
-  params.push('api=' + encodeUriComponent(data.apiEndpoint));
+if (data.locale === 'page') {
+  params.push('locale=page');
 }
+if (data.optInEverywhere) {
+  params.push('default=denied');
+}
+// Always send an API endpoint. Without one the SDK shows the banner and sets
+// Consent Mode but records nothing and ignores the dashboard's banner settings,
+// which is never what an install wants. Tags saved while this field defaulted
+// to blank fall back here, so they start recording on the template update.
+const DEFAULT_API = 'https://app.veloconsent.com';
+params.push('api=' + encodeUriComponent(data.apiEndpoint || DEFAULT_API));
 if (data.heading) {
   params.push('heading=' + encodeUriComponent(data.heading));
 }
 if (data.message) {
   params.push('message=' + encodeUriComponent(data.message));
+}
+// The "Cookie policy" link at the end of the first-layer message. The SDK
+// sanitizes this again on arrival (config.js sanitizePolicyUrl: same-document
+// paths and http(s) only) — the field validator here is the friendly half of
+// that rule, not the security boundary.
+if (data.policyUrl) {
+  params.push('policy=' + encodeUriComponent(data.policyUrl));
 }
 const url = params.length ? SDK_URL + '?' + params.join('&') : SDK_URL;
 
@@ -479,6 +564,10 @@ ___WEB_PERMISSIONS___
               {
                 "type": 1,
                 "string": "url_passthrough"
+              },
+              {
+                "type": 1,
+                "string": "developer_id.dOTM5Yz"
               }
             ]
           }
@@ -496,7 +585,7 @@ ___WEB_PERMISSIONS___
 ___TESTS___
 
 scenarios:
-- name: Default fields load the bare SDK URL and scope the denied default to 32 regions
+- name: Default fields load the SDK with the default API endpoint and scope the denied default to 36 regions
   code: |-
     const mockData = {
         siteId: 'default',
@@ -504,6 +593,7 @@ scenarios:
         apiEndpoint: '',
         heading: '',
         message: '',
+        policyUrl: '',
         adsDataRedaction: false,
         urlPassthrough: false
     };
@@ -519,19 +609,19 @@ scenarios:
         onSuccess();
     });
 
-    mock('gtagSet', function() {
-        fail('gtagSet must not be called when both flags are off');
+    mock('gtagSet', function(key) {
+        if (key !== 'developer_id.dOTM5Yz') fail('only the developer ID is set when both flags are off');
     });
 
     runCode(mockData);
 
     assertApi('gtmOnSuccess').wasCalled();
-    assertThat(injectedUrl).isEqualTo('https://veloconsent.com/v1/velo.js');
+    assertThat(injectedUrl).isEqualTo('https://veloconsent.com/v1/velo.js?api=https%3A%2F%2Fapp.veloconsent.com');
     assertThat(defaults.length).isEqualTo(1);
     assertThat(defaults[0].ad_storage).isEqualTo('denied');
     assertThat(defaults[0].analytics_storage).isEqualTo('denied');
     assertThat(defaults[0].security_storage).isEqualTo('granted');
-    assertThat(defaults[0].region.length).isEqualTo(32);
+    assertThat(defaults[0].region.length).isEqualTo(36);
     assertThat(defaults[0].wait_for_update).isEqualTo(500);
 - name: Site, theme and API endpoint travel as encoded query parameters
   code: |-
@@ -541,6 +631,7 @@ scenarios:
         apiEndpoint: 'https://app.veloconsent.com',
         heading: '',
         message: '',
+        policyUrl: '',
         adsDataRedaction: false,
         urlPassthrough: false
     };
@@ -559,6 +650,59 @@ scenarios:
     assertThat(injectedUrl).isEqualTo(
         'https://veloconsent.com/v1/velo.js?site=acme&theme=dark&api=https%3A%2F%2Fapp.veloconsent.com'
     );
+- name: A cookie policy URL travels as an encoded policy parameter
+  code: |-
+    const mockData = {
+        siteId: 'default',
+        theme: 'light',
+        apiEndpoint: '',
+        heading: '',
+        message: '',
+        policyUrl: '/cookies',
+        adsDataRedaction: false,
+        urlPassthrough: false
+    };
+
+    mock('setDefaultConsentState', function() {});
+
+    let injectedUrl = null;
+    mock('injectScript', function(url, onSuccess, onFailure) {
+        injectedUrl = url;
+        onSuccess();
+    });
+
+    runCode(mockData);
+
+    assertApi('gtmOnSuccess').wasCalled();
+    assertThat(injectedUrl).isEqualTo('https://veloconsent.com/v1/velo.js?api=https%3A%2F%2Fapp.veloconsent.com&policy=%2Fcookies');
+- name: Page language travels as locale=page
+  code: |-
+    const mockData = {
+        siteId: 'acme',
+        theme: 'light',
+        locale: 'page',
+        apiEndpoint: '',
+        heading: '',
+        message: '',
+        policyUrl: '',
+        adsDataRedaction: false,
+        urlPassthrough: false
+    };
+
+    mock('setDefaultConsentState', function() {});
+
+    let injectedUrl = null;
+    mock('injectScript', function(url, onSuccess, onFailure) {
+        injectedUrl = url;
+        onSuccess();
+    });
+
+    runCode(mockData);
+
+    assertApi('gtmOnSuccess').wasCalled();
+    assertThat(injectedUrl).isEqualTo(
+        'https://veloconsent.com/v1/velo.js?site=acme&locale=page&api=https%3A%2F%2Fapp.veloconsent.com'
+    );
 - name: Redaction and URL passthrough flags reach gtagSet
   code: |-
     const mockData = {
@@ -567,6 +711,7 @@ scenarios:
         apiEndpoint: '',
         heading: '',
         message: '',
+        policyUrl: '',
         adsDataRedaction: true,
         urlPassthrough: true
     };
@@ -584,7 +729,7 @@ scenarios:
     runCode(mockData);
 
     assertApi('gtmOnSuccess').wasCalled();
-    assertThat(gtagSetCalls).isEqualTo([['ads_data_redaction', true], ['url_passthrough', true]]);
+    assertThat(gtagSetCalls).isEqualTo([['developer_id.dOTM5Yz', true], ['ads_data_redaction', true], ['url_passthrough', true]]);
 - name: A failed SDK load fails the tag
   code: |-
     const mockData = {
@@ -593,6 +738,7 @@ scenarios:
         apiEndpoint: '',
         heading: '',
         message: '',
+        policyUrl: '',
         adsDataRedaction: false,
         urlPassthrough: false
     };
@@ -607,13 +753,53 @@ scenarios:
     assertApi('gtmOnFailure').wasCalled();
     assertApi('gtmOnSuccess').wasNotCalled();
 
+- name: Require opt-in in every region adds an unscoped denied default and tells the SDK
+  code: |-
+    const mockData = {
+        siteId: 'acme',
+        theme: 'light',
+        apiEndpoint: '',
+        heading: '',
+        message: '',
+        policyUrl: '',
+        optInEverywhere: true,
+        adsDataRedaction: false,
+        urlPassthrough: false
+    };
+
+    let defaults = [];
+    mock('setDefaultConsentState', function(state) {
+        defaults.push(state);
+    });
+
+    let injectedUrl = null;
+    mock('injectScript', function(url, onSuccess, onFailure) {
+        injectedUrl = url;
+        onSuccess();
+    });
+
+    runCode(mockData);
+
+    assertApi('gtmOnSuccess').wasCalled();
+    assertThat(defaults.length).isEqualTo(2);
+    assertThat(defaults[0].region.length).isEqualTo(36);
+    assertThat(defaults[1].region).isUndefined();
+    assertThat(defaults[1].ad_storage).isEqualTo('denied');
+    assertThat(defaults[1].ad_user_data).isEqualTo('denied');
+    assertThat(defaults[1].ad_personalization).isEqualTo('denied');
+    assertThat(defaults[1].analytics_storage).isEqualTo('denied');
+    assertThat(defaults[1].security_storage).isEqualTo('granted');
+    assertThat(defaults[1].wait_for_update).isEqualTo(500);
+    assertThat(injectedUrl).isEqualTo('https://veloconsent.com/v1/velo.js?site=acme&default=denied&api=https%3A%2F%2Fapp.veloconsent.com');
+
 
 ___NOTES___
 
 Created for Velo (a product of Amplio Data). One tag installs the whole CMP:
 it sets a region-scoped Google Consent Mode v2 default synchronously (EEA +
-UK + Switzerland denied until the visitor decides; rest of world follows
-Velo's opt-out model), then injects the Velo SDK (velo.js), which renders the
+UK + Switzerland + Brazil + Peru + Colombia + Argentina denied until the visitor
+decides; rest of world follows Velo's opt-out model, or is denied too when
+"Require opt-in in every region" is ticked), then injects the Velo SDK (velo.js), which renders the
 banner, resolves regional policy, applies Global Privacy Control, sends
 gtag consent updates on every decision, and pushes a `velo_consent_update`
 event (with a `velo_categories` object) to the data layer for trigger use.

@@ -5,8 +5,8 @@ One tag installs the whole CMP through GTM — no Custom HTML, no code changes o
 the page:
 
 - Sets a **region-scoped Google Consent Mode v2 default** synchronously, before
-  any measurement tag can fire: everything non-essential denied in the EEA, UK
-  and Switzerland; Velo's opt-out model (granted until the visitor says
+  any measurement tag can fire: everything non-essential denied in the EEA, UK,
+  Switzerland and Brazil; Velo's opt-out model (granted until the visitor says
   otherwise, with Global Privacy Control honoured) everywhere else.
 - Loads Velo's SDK (`velo.js`), which renders the consent banner, resolves
   regional policy, sends `gtag('consent', 'update', …)` on every decision, and
@@ -26,10 +26,16 @@ the page:
    - **Velo site ID** — from your Velo dashboard; leave `default` for a
      single-site account.
    - **Banner theme** — light or dark card.
-   - **Velo API endpoint** — optional; only set it if Velo issued one for your
-     account. It enables consent receipts and remote banner configuration. The
-     banner and Consent Mode work fully without it.
-   - **Advanced** — banner text overrides, `ads_data_redaction`,
+   - **Banner language** — the visitor's browser language (default), or **Page
+     language** for a multilingual site: the banner follows the page's
+     `<html lang>`, so `/es` gets a Spanish banner whatever the browser says.
+   - **Velo API endpoint** — keep the default `https://app.veloconsent.com`.
+     It is where each visitor's choice is recorded (your dashboard's consent
+     log) and where the banner settings you save in Velo are loaded from. An
+     empty field falls back to the same address.
+   - **Advanced** — banner text overrides, **Cookie policy URL** (adds a
+     "Cookie policy" link to the end of the first-layer message — a path like
+     `/cookies` or a full `https://` URL), `ads_data_redaction`,
      `url_passthrough`.
 3. Fire the tag on the **Consent Initialization - All Pages** trigger. This is
    the one Google provides specifically for consent defaults — it runs before
@@ -56,7 +62,7 @@ parameters when both are present, so inline installs behave exactly as before.
 ## Keeping the region list honest
 
 The template's sandboxed JS carries a hand-kept copy of the SDK's
-`OPT_IN_REGIONS` list (EU 27 + EEA non-EU + UK + Switzerland), because GTM's
+`OPT_IN_REGIONS` list (EU 27 + EEA non-EU + UK + Switzerland + Brazil), because GTM's
 sandbox has no module loader to share a real import across the boundary. If
 the SDK's list ever changes, the template's copy must change in the same
 release — the source of truth lives in the Velo codebase at
