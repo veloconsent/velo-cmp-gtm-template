@@ -257,11 +257,7 @@ const OPT_IN_REGIONS = [
 // opt-in jurisdictions. velo.js sets the same defaults itself, but it arrives
 // asynchronously — without this, a measurement tag firing between container
 // load and SDK load would run against unset (treated-as-granted) consent.
-// Rest-of-world stays unset here on purpose: Velo's model is opt-out there
-// (granted until the visitor says otherwise), which is exactly how Google
-// treats signals with no default; the SDK then sets the explicit granted
-// default — including Global Privacy Control handling this sandbox cannot do —
-// as soon as it boots.
+// Rest of world gets its own default in 1b, also synchronously.
 // Basic consent mode (the "Basic consent mode" box) sends no Consent Mode commands at
 // all: the site blocks its Google tags until consent instead. Everything in 1), 1b)
 // and 1d) below is skipped then; the developer ID (1c) is still set.
@@ -281,19 +277,36 @@ if (advanced) {
   });
 }
 
-// 1b) "Require opt-in in every region": the same denied state with no region,
-// so it applies to every visitor (the region-scoped command above still wins
-// where it applies, with the same values). The SDK is told too (default=denied)
-// so its own synchronous default matches and the banner runs in opt-in mode
-// whatever the regional policy for the visitor's country says.
-if (advanced && data.optInEverywhere) {
-  setDefaultConsentState({
+// 1b) Every other visitor: a default with no region (the region-scoped commands
+// in 1) and 1d) still win where they apply).
+// - "Require opt-in in every region": the same denied state everywhere. The SDK
+//   is told too (default=denied) so its own default matches and the banner runs
+//   in opt-in mode whatever the regional policy for the visitor's country says.
+// - Otherwise Velo's opt-out model: granted until the visitor says otherwise.
+//   Set here, synchronously, and not left to velo.js: Google tags that fire
+//   before velo.js arrives (the Google tag, Ads remarketing) otherwise send no
+//   consent state at all (gcd 13l3l3l3l...), and Velo's own scan fails CM-1,
+//   CM-2 and CM-4 from any vantage outside the opt-in regions (found on
+//   ampliodata.io from a US scan, 2026-12-11). wait_for_update gives velo.js
+//   the same 500 ms to apply a returning visitor's stored Reject, or Global
+//   Privacy Control, which this sandbox cannot read, before tags send.
+if (advanced) {
+  setDefaultConsentState(data.optInEverywhere ? {
     ad_storage: 'denied',
     ad_user_data: 'denied',
     ad_personalization: 'denied',
     analytics_storage: 'denied',
     functionality_storage: 'denied',
     personalization_storage: 'denied',
+    security_storage: 'granted',
+    wait_for_update: 500
+  } : {
+    ad_storage: 'granted',
+    ad_user_data: 'granted',
+    ad_personalization: 'granted',
+    analytics_storage: 'granted',
+    functionality_storage: 'granted',
+    personalization_storage: 'granted',
     security_storage: 'granted',
     wait_for_update: 500
   });
@@ -718,12 +731,14 @@ scenarios:
     mock('injectScript', function(url, onSuccess) { onSuccess(); });
     runCode(mockData);
     assertApi('gtmOnSuccess').wasCalled();
-    assertThat(defaults.length).isEqualTo(3);
-    assertThat(defaults[1].region).isEqualTo(['US-CA', 'US-CO']);
-    assertThat(defaults[1].ad_storage).isEqualTo('denied');
-    assertThat(defaults[1].wait_for_update).isEqualTo(500);
-    assertThat(defaults[2].region).isEqualTo(['CA']);
-    assertThat(defaults[2].analytics_storage).isEqualTo('granted');
+    assertThat(defaults.length).isEqualTo(4);
+    assertThat(defaults[1].region).isUndefined();
+    assertThat(defaults[1].ad_storage).isEqualTo('granted');
+    assertThat(defaults[2].region).isEqualTo(['US-CA', 'US-CO']);
+    assertThat(defaults[2].ad_storage).isEqualTo('denied');
+    assertThat(defaults[2].wait_for_update).isEqualTo(500);
+    assertThat(defaults[3].region).isEqualTo(['CA']);
+    assertThat(defaults[3].analytics_storage).isEqualTo('granted');
 - name: Basic consent mode sends no Consent Mode defaults and tells the SDK
   code: |-
     const mockData = {
@@ -751,7 +766,7 @@ scenarios:
     mock('injectScript', function(url, onSuccess) { injectedUrl = url; onSuccess(); });
     runCode(mockData);
     assertThat(injectedUrl).isEqualTo('https://veloconsent.com/v1/velo.js?debug=true&api=https%3A%2F%2Fapp.veloconsent.com');
-- name: Default fields load the SDK with the default API endpoint and scope the denied default to 36 regions
+- name: Default fields load the SDK, scope the denied default to 36 regions and grant everywhere else
   code: |-
     const mockData = {
         siteId: 'default',
@@ -783,12 +798,18 @@ scenarios:
 
     assertApi('gtmOnSuccess').wasCalled();
     assertThat(injectedUrl).isEqualTo('https://veloconsent.com/v1/velo.js?api=https%3A%2F%2Fapp.veloconsent.com');
-    assertThat(defaults.length).isEqualTo(1);
+    assertThat(defaults.length).isEqualTo(2);
     assertThat(defaults[0].ad_storage).isEqualTo('denied');
     assertThat(defaults[0].analytics_storage).isEqualTo('denied');
     assertThat(defaults[0].security_storage).isEqualTo('granted');
     assertThat(defaults[0].region.length).isEqualTo(36);
     assertThat(defaults[0].wait_for_update).isEqualTo(500);
+    assertThat(defaults[1].region).isUndefined();
+    assertThat(defaults[1].ad_storage).isEqualTo('granted');
+    assertThat(defaults[1].ad_user_data).isEqualTo('granted');
+    assertThat(defaults[1].ad_personalization).isEqualTo('granted');
+    assertThat(defaults[1].analytics_storage).isEqualTo('granted');
+    assertThat(defaults[1].wait_for_update).isEqualTo(500);
 - name: Site, theme and API endpoint travel as encoded query parameters
   code: |-
     const mockData = {
@@ -964,7 +985,7 @@ ___NOTES___
 Created for Velo (a product of Amplio Data). One tag installs the whole CMP:
 it sets a region-scoped Google Consent Mode v2 default synchronously (EEA +
 UK + Switzerland + Brazil + Peru + Colombia + Argentina denied until the visitor
-decides; rest of world follows Velo's opt-out model, or is denied too when
+decides; rest of world granted by default, Velo's opt-out model, or denied too when
 "Require opt-in in every region" is ticked), then injects the Velo SDK (velo.js), which renders the
 banner, resolves regional policy, applies Global Privacy Control, sends
 gtag consent updates on every decision, and pushes a `velo_consent_update`
