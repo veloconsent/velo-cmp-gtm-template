@@ -1,6 +1,8 @@
 homepage: "https://veloconsent.com"
 documentation: "https://veloconsent.com/google-tag-manager"
 versions:
+  - sha: "4d0bb1060fad6992bd894a3a142083851c768302"
+    changeNotes: "Every region outside the opt-in list now gets its consent default from the tag itself, granted (Velo's opt-out model) with a 500 ms wait for Velo, instead of only once velo.js loads. Before, Google tags that fired before velo.js sent no consent state at all outside the EEA, UK and other opt-in regions. No new fields or permissions."
   - sha: "ae8bcf98bb4bbe1f4f6903b48ab3e0482cb59e3c"
     changeNotes: "Adds Default consent by region (a table of region-scoped Consent Mode defaults that can make a region stricter but never grant in a legally opt-in one), a Basic consent mode option (no Consent Mode commands; block Google tags until consent instead) and a Debug mode option (shows Velo's debug panel). No permission changes."
   - sha: "8a836cbc9ede12e2c9b11eb9b58de1d86953fdaa"
