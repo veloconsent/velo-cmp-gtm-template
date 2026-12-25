@@ -1,6 +1,8 @@
 homepage: "https://veloconsent.com"
 documentation: "https://veloconsent.com/google-tag-manager"
 versions:
+  - sha: "e5740701058ec6cb15943e10a6e0cf80ca330d63"
+    changeNotes: "Corrects the help text of Banner theme, Banner heading override and Banner message override. A heading or message entered in the tag wins over the text saved in the Velo dashboard, and Dark wins over the saved theme; Light uses the theme saved in the dashboard. Help text only, no change to fields, behaviour or permissions."
   - sha: "4d0bb1060fad6992bd894a3a142083851c768302"
     changeNotes: "Every region outside the opt-in list now gets its consent default from the tag itself, granted (Velo's opt-out model) with a 500 ms wait for Velo, instead of only once velo.js loads. Before, Google tags that fired before velo.js sent no consent state at all outside the EEA, UK and other opt-in regions. No new fields or permissions."
   - sha: "ae8bcf98bb4bbe1f4f6903b48ab3e0482cb59e3c"
