@@ -1,7 +1,7 @@
 homepage: "https://veloconsent.com"
 documentation: "https://veloconsent.com/google-tag-manager"
 versions:
-  - sha: "5cf4f2e5cd73d91060dda44eb1160277c7332511"
+  - sha: "0ac638c1e1154c9728b6c2c3e81d31705ff6f848"
     changeNotes: "Fixes page views of returning visitors who had accepted being sent as denied when the banner file loads slowly: their Google tags now wait up to 2 seconds for Velo instead of 500 ms, the same as the Velo SDK. Visitors who have not chosen are unchanged. Adds one permission: read whether the velo_consent cookie exists."
   - sha: "e5740701058ec6cb15943e10a6e0cf80ca330d63"
     changeNotes: "Corrects the help text of Banner theme, Banner heading override and Banner message override. A heading or message entered in the tag wins over the text saved in the Velo dashboard, and Dark wins over the saved theme; Light uses the theme saved in the dashboard. Help text only, no change to fields, behaviour or permissions."

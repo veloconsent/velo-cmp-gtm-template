@@ -759,7 +759,7 @@ ___WEB_PERMISSIONS___
 ___TESTS___
 
 scenarios:
-- name: A visitor who already chose gives velo.js 2 seconds, in every region
+- name: A visitor who already chose gives the banner 2 seconds in every region
   code: |-
     const mockData = {
         siteId: 'default',
