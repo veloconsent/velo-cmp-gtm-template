@@ -62,7 +62,7 @@ ___TEMPLATE_PARAMETERS___
     ],
     "simpleValueType": true,
     "defaultValue": "light",
-    "help": "Match the banner card to your site. A remote banner configuration from your Velo dashboard (when an API endpoint is set) still overrides this."
+    "help": "Dark shows the dark banner even if your Velo dashboard is set to light. Light leaves the choice to the dashboard: the banner uses the theme saved there, and is light if you never changed it. Custom banner colours saved in the dashboard apply either way."
   },
   {
     "type": "TEXT",
@@ -183,7 +183,7 @@ ___TEMPLATE_PARAMETERS___
         "displayName": "Banner heading override",
         "simpleValueType": true,
         "defaultValue": "",
-        "help": "Optional. Replaces the default first-layer heading. Prefer editing banner copy in the Velo dashboard when you use an API endpoint — that configuration wins over this field."
+        "help": "Optional. Replaces the heading on the first layer of the banner. Text entered here wins over the heading saved in your Velo dashboard and shows to every visitor, whatever their language. Leave it empty to use the dashboard heading, which you can write for each language."
       },
       {
         "type": "TEXT",
@@ -191,7 +191,7 @@ ___TEMPLATE_PARAMETERS___
         "displayName": "Banner message override",
         "simpleValueType": true,
         "defaultValue": "",
-        "help": "Optional. Replaces the default first-layer message. Same precedence note as the heading override."
+        "help": "Optional. Replaces the message on the first layer of the banner. Text entered here wins over the message saved in your Velo dashboard and shows to every visitor, whatever their language. Leave it empty to use the dashboard message, which you can write for each language."
       },
       {
         "type": "TEXT",
