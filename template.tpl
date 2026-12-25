@@ -236,6 +236,7 @@ const injectScript = require('injectScript');
 const setDefaultConsentState = require('setDefaultConsentState');
 const gtagSet = require('gtagSet');
 const encodeUriComponent = require('encodeUriComponent');
+const getCookieValues = require('getCookieValues');
 
 // Opt-in jurisdictions (EU 27, then EEA non-EU + UK + Switzerland, then Brazil
 // under the LGPD as of the SDK's 2026-08-05 Portuguese launch, then Peru,
@@ -263,6 +264,16 @@ const OPT_IN_REGIONS = [
 // and 1d) below is skipped then; the developer ID (1c) is still set.
 const advanced = !data.basicMode;
 
+// How long Google tags hold their first hit for velo.js. A visitor who already chose
+// gets 2 seconds, the same wait velo.js uses itself (RETURNING_CONSENT_WAIT_MS in
+// packages/banner-sdk/src/payload.js): with 500 ms, a banner file that took longer to
+// arrive sent the page_view of someone who had accepted as denied (reproduced on five
+// live sites, 2026-12-25). Their update normally ends the wait long before that. A
+// visitor with no choice stays at 500 ms: a longer wait would only hold their hits back.
+// Only the cookie's presence is used, never its content: velo.js decides what it means.
+const decided = getCookieValues('velo_consent');
+const WAIT_MS = decided && decided.length > 0 ? 2000 : 500;
+
 if (advanced) {
   setDefaultConsentState({
     ad_storage: 'denied',
@@ -273,7 +284,7 @@ if (advanced) {
     personalization_storage: 'denied',
     security_storage: 'granted',
     region: OPT_IN_REGIONS,
-    wait_for_update: 500
+    wait_for_update: WAIT_MS
   });
 }
 
@@ -288,7 +299,7 @@ if (advanced) {
 //   consent state at all (gcd 13l3l3l3l...), and Velo's own scan fails CM-1,
 //   CM-2 and CM-4 from any vantage outside the opt-in regions (found on
 //   ampliodata.io from a US scan, 2026-12-11). wait_for_update gives velo.js
-//   the same 500 ms to apply a returning visitor's stored Reject, or Global
+//   the same wait to apply a returning visitor's stored Reject, or Global
 //   Privacy Control, which this sandbox cannot read, before tags send.
 if (advanced) {
   setDefaultConsentState(data.optInEverywhere ? {
@@ -299,7 +310,7 @@ if (advanced) {
     functionality_storage: 'denied',
     personalization_storage: 'denied',
     security_storage: 'granted',
-    wait_for_update: 500
+    wait_for_update: WAIT_MS
   } : {
     ad_storage: 'granted',
     ad_user_data: 'granted',
@@ -308,7 +319,7 @@ if (advanced) {
     functionality_storage: 'granted',
     personalization_storage: 'granted',
     security_storage: 'granted',
-    wait_for_update: 500
+    wait_for_update: WAIT_MS
   });
 }
 
@@ -339,7 +350,7 @@ if (advanced && data.regionalDefaults) {
     });
     if (regions.length === 0) return;
     state.region = regions;
-    state.wait_for_update = 500;
+    state.wait_for_update = WAIT_MS;
     setDefaultConsentState(state);
   });
 }
@@ -410,6 +421,39 @@ injectScript(url, data.gtmOnSuccess, data.gtmOnFailure, 'velo-cmp');
 ___WEB_PERMISSIONS___
 
 [
+  {
+    "instance": {
+      "key": {
+        "publicId": "get_cookies",
+        "versionId": "1"
+      },
+      "param": [
+        {
+          "key": "cookieAccess",
+          "value": {
+            "type": 1,
+            "string": "specific"
+          }
+        },
+        {
+          "key": "cookieNames",
+          "value": {
+            "type": 2,
+            "listItem": [
+              {
+                "type": 1,
+                "string": "velo_consent"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "clientAnnotations": {
+      "isEditedByUser": true
+    },
+    "isRequired": true
+  },
   {
     "instance": {
       "key": {
@@ -715,6 +759,32 @@ ___WEB_PERMISSIONS___
 ___TESTS___
 
 scenarios:
+- name: A visitor who already chose gives velo.js 2 seconds, in every region
+  code: |-
+    const mockData = {
+        siteId: 'default',
+        apiEndpoint: '',
+        regionalDefaults: [{region: 'US-CA', ad_storage: 'denied', analytics_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'}]
+    };
+
+    mock('getCookieValues', function(name) {
+        return name === 'velo_consent' ? ['x'] : [];
+    });
+    let defaults = [];
+    mock('setDefaultConsentState', function(state) {
+        defaults.push(state);
+    });
+    mock('injectScript', function(url, onSuccess, onFailure) {
+        onSuccess();
+    });
+
+    runCode(mockData);
+
+    assertThat(defaults.length).isEqualTo(3);
+    assertThat(defaults[0].analytics_storage).isEqualTo('denied');
+    assertThat(defaults[0].wait_for_update).isEqualTo(2000);
+    assertThat(defaults[1].wait_for_update).isEqualTo(2000);
+    assertThat(defaults[2].wait_for_update).isEqualTo(2000);
 - name: Default consent by region adds region-scoped defaults and never loosens an opt-in country
   code: |-
     const mockData = {
