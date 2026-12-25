@@ -8,6 +8,10 @@ the page:
   any measurement tag can fire: everything non-essential denied in the EEA, UK,
   Switzerland and Brazil; Velo's opt-out model (granted until the visitor says
   otherwise, with Global Privacy Control honoured) everywhere else.
+- Makes Google tags **wait for Velo**: up to 500 ms for a visitor who has not
+  chosen yet, up to 2 seconds when the `velo_consent` cookie shows they already
+  have. The template only checks that the cookie exists (its `get_cookies`
+  permission covers that one name); `velo.js` decides what is granted.
 - Loads Velo's SDK (`velo.js`), which renders the consent banner, resolves
   regional policy, sends `gtag('consent', 'update', …)` on every decision, and
   mirrors the decision to Microsoft UET and Meta where present.
@@ -47,6 +51,11 @@ the page:
    Mode's built-in consent checks handle them.
 5. Publish the container version.
 
+**Updating.** A template added from the gallery shows an update notice in Tag
+Manager: review it, accept it and publish. A template imported from the file
+gets no notice: open it, choose **⋮ → Import** with the new `template.tpl`, save
+and publish. Importing over a gallery template removes its link to the gallery.
+
 Full install guide with screenshots: https://veloconsent.com/google-tag-manager
 
 ## How configuration travels
@@ -67,6 +76,13 @@ sandbox has no module loader to share a real import across the boundary. If
 the SDK's list ever changes, the template's copy must change in the same
 release — the source of truth lives in the Velo codebase at
 https://github.com/leonaves/velo (`packages/banner-sdk/src/payload.js`).
+
+## Releasing a change
+
+Import `template.tpl` in the Tag Manager editor and run its tests there before
+merging: the editor refuses things a local check accepts, such as a full stop in
+a test name. Then add the commit's sha to `metadata.yaml` and use a merge commit,
+because a squash changes the sha.
 
 ## History
 
